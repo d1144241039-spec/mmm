@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SDGs 性別平權學習證書</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", serif;
+    background: radial-gradient(circle at center, #fff8f8, #fce3e3, #f8d2d2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .certificate {
+    width: 900px;
+    height: 640px;
+    background: #fff;
+    border: 14px solid #a60000;
+    outline: 6px solid #000;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    padding: 40px 60px;
+    overflow: hidden;
+  }
+
+  /* 內部細線裝飾 */
+  .certificate::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    border: 3px dashed rgba(166, 0, 0, 0.6);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  h1 {
+    font-size: 52px;
+    color: #a60000;
+    letter-spacing: 5px;
+    margin-top: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    font-size: 30px;
+    color: #111;
+    margin-top: 20px;
+  }
+
+  .name-display {
+    font-size: 38px;
+    font-weight: bold;
+    color: #000;
+    margin-top: 50px;
+    border-bottom: 2px solid #a60000;
+    display: inline-block;
+    padding: 5px 40px;
+  }
+
+  .award {
+    font-size: 24px;
+    color: #222;
+    margin-top: 25px;
+  }
+
+  .input-area {
+    margin-top: 40px;
+  }
+
+  input {
+    font-size: 22px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: 2px solid #a60000;
+    outline: none;
+    text-align: center;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    color: white;
+    background-color: #a60000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #660000;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    color: #444;
+  }
+
+  /* 頂端裝飾條 */
+  .sdg-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 12px;
+    width: 100%;
+    background: linear-gradient(to right, #000, #a60000, #000);
+  }
+
+  /* 簽名區 */
+  .sign-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 80px;
+    padding: 0 60px;
+  }
+
+  .sign-box {
+    text-align: center;
+    width: 40%;
+  }
+
+  .sign-line {
+    border-bottom: 2px solid #000;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .sign-label {
+    font-size: 18px;
+    color: #222;
+    margin-top: 10px;
+  }
+
+  /* 列印設定 */
+  @media print {
+    .input-area, button {
+      display: none;
+    }
+    body {
+      background: white;
+    }
+    .certificate {
+      box-shadow: none;
+      border: 10px solid #a60000;
+      outline: 4px solid #000;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="certificate">
+    <div class="sdg-strip"></div>
+    <h1>學習證書</h1>
+    <h2>榮獲「SDGs 性別平權小達人」稱號</h2>
+
+    <div class="input-area">
+      <p>請輸入您的姓名：</p>
+      <input type="text" id="userNameInput" placeholder="輸入姓名" />
+    </div>
+
+    <div class="name-display" id="displayName"></div>
+    <div class="award">在推廣性別平等教育中表現優異，特此頒發此證書。</div>
+
+    <div class="sign-area">
+      <div class="sign-box">
+        <div class="sign-line"></div>
+        <div class="sign-label">發證單位：SDGs 教育推廣中心</div>
+      </div>
+      <div class="sign-box">
+        <div class="sign-line"></div>
+        <div class="sign-label">指導老師簽名</div>
+      </div>
+    </div>
+
+    <button onclick="printCertificate()">下載證書（列印或存檔）</button>
+
+    <div class="footer">教育推廣專案・SDGs 永續發展目標・性別平權教育</div>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById("userNameInput");
+    const displayName = document.getElementById("displayName");
+
+    // 即時顯示姓名
+    nameInput.addEventListener("input", () => {
+      displayName.textContent = nameInput.value.trim();
+    });
+
+    function printCertificate() {
+      if (!nameInput.value.trim()) {
+        alert("請先輸入姓名再下載證書！");
+        return;
+      }
+      window.print();
+    }
+  </script>
+</body>
+</html>
+
